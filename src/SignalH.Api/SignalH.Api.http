@@ -1,0 +1,6 @@
+@SignalH.Api_HostAddress = http://localhost:5261
+
+GET {{SignalH.Api_HostAddress}}/health
+Accept: application/json
+
+###

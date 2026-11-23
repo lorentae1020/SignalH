@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore SignalH.slnx
+
+      - name: Verify formatting
+        run: dotnet format SignalH.slnx --no-restore --verify-no-changes
+
+      - name: Build
+        run: dotnet build SignalH.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test SignalH.slnx --configuration Release --no-build

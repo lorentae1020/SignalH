@@ -1,0 +1,5 @@
+{
+  "dotnet.defaultSolution": "SignalH.slnx",
+  "editor.formatOnSave": true,
+  "files.trimTrailingWhitespace": true
+}

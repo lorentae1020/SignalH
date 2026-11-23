@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SignalH.Api/SignalH.Api.csproj" />
+    <Project Path="src/SignalH.Application/SignalH.Application.csproj" />
+    <Project Path="src/SignalH.Domain/SignalH.Domain.csproj" />
+    <Project Path="src/SignalH.Infrastructure/SignalH.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SignalH.Application.Tests/SignalH.Application.Tests.csproj" />
+    <Project Path="tests/SignalH.Domain.Tests/SignalH.Domain.Tests.csproj" />
+    <Project Path="tests/SignalH.IntegrationTests/SignalH.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
