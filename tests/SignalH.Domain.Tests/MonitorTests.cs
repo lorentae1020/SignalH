@@ -17,4 +17,17 @@ public class MonitorTests
         // Assert
         Assert.Equal("Auckland Weather", monitor.Name);
     }
+
+    [Fact]
+    public void Create_WithSurroundingWhiteSpace_TrimsName()
+    {
+        //Arrange
+        var name = "  Auckland Weather  ";
+
+        // Act
+        var monitor = Monitor.Create(name);
+
+        // Assert
+        Assert.Equal("Auckland Weather", monitor.Name);
+    }
 }

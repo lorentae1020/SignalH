@@ -15,6 +15,7 @@ public sealed class Monitor
     public static Monitor Create(string name)
     {
         var id = Guid.NewGuid();
+        name = name.Trim();
         return new Monitor(id, name);
     }
 }
