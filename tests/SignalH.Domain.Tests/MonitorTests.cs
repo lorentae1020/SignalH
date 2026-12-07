@@ -44,4 +44,28 @@ public class MonitorTests
     {
         Assert.Throws<ArgumentException>(() => Monitor.Create(name));
     }
+
+    [Fact]
+    public void Create_WithNameExceedingMaxLength_ThrowsArgumentOutOfRangeException()
+    {
+        // Arrange
+        var name = new string('A', 101); // 101 characters
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() => Monitor.Create(name));
+    }
+
+    // NEW: only too long because of surrounding spaces, so allowed after trimming
+    [Fact]
+    public void Create_WithMaxLengthNameAndSurroundingWhiteSpace_SetsTrimmedName()
+    {
+        // Arrange: 100 A's plus 2 spaces on each side (104 characters in total)
+        var name = "  " + new string('A', 100) + "  ";
+
+        // Act
+        var monitor = Monitor.Create(name);
+
+        // Assert
+        Assert.Equal(new string('A', 100), monitor.Name);
+    }
 }
