@@ -17,7 +17,7 @@ public sealed class Monitor
     public static Monitor Create(string name)
     {
         string normalizedName = NormalizeName(name);
-        var id = Guid.NewGuid();
+        Guid id = Guid.NewGuid();
         return new Monitor(id, normalizedName);
     }
 
@@ -26,6 +26,11 @@ public sealed class Monitor
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         string trimmed = name.Trim();
         ArgumentOutOfRangeException.ThrowIfGreaterThan(trimmed.Length, MaximumNameLength, nameof(name));
+
+        if (trimmed.Any(char.IsControl))
+        {
+            throw new ArgumentException("Name cannot contain control characters.", nameof(name));
+        }
         return trimmed;
     }
 }
