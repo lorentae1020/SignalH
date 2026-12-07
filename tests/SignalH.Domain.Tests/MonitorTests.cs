@@ -5,6 +5,8 @@ namespace SignalH.Domain.Tests.Monitors;
 
 public class MonitorTests
 {
+    private const int ValidTimeoutSeconds = 10;
+
     [Fact]
     public void Create_WithValidName_SetsName()
     {
@@ -12,7 +14,7 @@ public class MonitorTests
         var name = "Auckland Weather";
 
         // Act
-        var monitor = Monitor.Create(name);
+        var monitor = Monitor.Create(name, ValidTimeoutSeconds);
 
         // Assert
         Assert.Equal("Auckland Weather", monitor.Name);
@@ -25,7 +27,7 @@ public class MonitorTests
         var name = "  Auckland Weather  ";
 
         // Act
-        var monitor = Monitor.Create(name);
+        var monitor = Monitor.Create(name, ValidTimeoutSeconds);
 
         // Assert
         Assert.Equal("Auckland Weather", monitor.Name);
@@ -34,7 +36,7 @@ public class MonitorTests
     [Fact]
     public void Create_WithNullName_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => Monitor.Create(null!));
+        Assert.Throws<ArgumentNullException>(() => Monitor.Create(null!, ValidTimeoutSeconds));
     }
 
     [Theory]
@@ -42,7 +44,7 @@ public class MonitorTests
     [InlineData("   ")]
     public void Create_WithEmptyOrWhitespaceName_ThrowsArgumentException(string name)
     {
-        Assert.Throws<ArgumentException>(() => Monitor.Create(name));
+        Assert.Throws<ArgumentException>(() => Monitor.Create(name, ValidTimeoutSeconds));
     }
 
     [Fact]
@@ -52,7 +54,7 @@ public class MonitorTests
         var name = new string('A', 101);
 
         // Act & Assert
-        Assert.Throws<ArgumentOutOfRangeException>(() => Monitor.Create(name));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Monitor.Create(name, ValidTimeoutSeconds));
     }
 
     [Fact]
@@ -62,7 +64,7 @@ public class MonitorTests
         var name = "  " + new string('A', 100) + "  ";
 
         // Act
-        var monitor = Monitor.Create(name);
+        var monitor = Monitor.Create(name, ValidTimeoutSeconds);
 
         // Assert
         Assert.Equal(new string('A', 100), monitor.Name);
@@ -75,7 +77,7 @@ public class MonitorTests
         var name = new string('A', 100);
 
         // Act
-        var monitor = Monitor.Create(name);
+        var monitor = Monitor.Create(name, ValidTimeoutSeconds);
 
         // Assert
         Assert.Equal(100, monitor.Name.Length);
@@ -87,6 +89,31 @@ public class MonitorTests
     [InlineData("Auckland\u0007Weather")]
     public void Create_WithControlCharacterInName_ThrowsArgumentException(string name)
     {
-        Assert.Throws<ArgumentException>(() => Monitor.Create(name));
+        Assert.Throws<ArgumentException>(() => Monitor.Create(name, ValidTimeoutSeconds));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(31)]
+    public void Create_WithTimeoutOutOfRange_ThrowsArgumentOutOfRangeException(int timeoutSeconds)
+    {
+        string name = "Auckland";
+        Assert.Throws<ArgumentOutOfRangeException>(() => Monitor.Create(name, timeoutSeconds));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(30)]
+    public void Create_WithTimeoutAtBoundary_SetsTimeoutSeconds(int timeoutSeconds)
+    {
+        // Arrange
+        string name = "Auckland";
+
+        //Act
+        Monitor monitor = Monitor.Create(name, timeoutSeconds);
+
+        //Assert
+        Assert.Equal(timeoutSeconds, monitor.TimeoutSeconds);
     }
 }
