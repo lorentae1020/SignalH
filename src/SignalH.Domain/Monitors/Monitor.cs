@@ -14,6 +14,7 @@ public sealed class Monitor
     /// Factory method to create a new Monitor instance
     public static Monitor Create(string name)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
         var id = Guid.NewGuid();
         name = name.Trim();
         return new Monitor(id, name);

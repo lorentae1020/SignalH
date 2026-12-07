@@ -30,4 +30,18 @@ public class MonitorTests
         // Assert
         Assert.Equal("Auckland Weather", monitor.Name);
     }
+
+    [Fact]
+    public void Create_WithNullName_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() => Monitor.Create(null!));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Create_WithEmptyOrWhitespaceName_ThrowsArgumentException(string name)
+    {
+        Assert.Throws<ArgumentException>(() => Monitor.Create(name));
+    }
 }
